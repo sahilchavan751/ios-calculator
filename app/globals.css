@@ -1,0 +1,377 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+.calculator-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+}
+
+.display-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  /* Allow swiping without interference */
+  touch-action: pan-y;
+}
+
+.expression {
+  color: #8e8e93;
+  font-size: 2rem;
+  min-height: 2.5rem;
+  word-break: break-all;
+  text-align: right;
+  margin-bottom: 0.2rem;
+  padding: 0 1rem;
+  font-weight: 300;
+}
+
+.result {
+  font-size: 5rem;
+  font-weight: 200;
+  color: #ffffff;
+  text-align: right;
+  line-height: 1;
+  word-break: break-all;
+  transition: font-size 0.1s;
+  padding: 0 1rem;
+}
+
+.keypad {
+  width: 100%;
+}
+
+/* Base button styles */
+.btn {
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: filter 0.1s, background-color 0.1s, color 0.1s;
+  font-weight: 400;
+}
+
+.btn:active,
+.btn.pressed {
+  filter: brightness(1.4);
+}
+
+.btn.active-op {
+  background-color: #ffffff !important;
+  color: #ff9f0a !important;
+}
+
+.btn-dark {
+  background-color: #2c2c2e;
+  color: #ffffff;
+}
+
+.btn-light {
+  background-color: #a5a5a5;
+  color: #000000;
+}
+
+.btn-orange {
+  background-color: #ff9f0a;
+  color: #ffffff;
+}
+
+.btn-scientific {
+  background-color: #1c1c1e;
+  color: #ffffff;
+}
+
+.app-wrapper {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+.history-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: #1c1c1e;
+  color: white;
+  border-right: 1px solid #2c2c2e;
+  overflow-y: auto;
+}
+
+.history-header {
+  padding: 2vh 2vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2c2c2e;
+}
+
+.history-header h2 {
+  font-size: 2.5vh;
+  font-weight: 400;
+}
+
+.clear-history-btn {
+  background: none;
+  border: none;
+  color: #ff9f0a;
+  font-size: 2vh;
+  cursor: pointer;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  padding: 2vh 2vw;
+  gap: 2vh;
+}
+
+.history-empty {
+  text-align: center;
+  color: #8e8e93;
+  margin-top: 5vh;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  border-bottom: 1px solid #2c2c2e;
+  padding-bottom: 1vh;
+}
+
+.history-expr {
+  color: #8e8e93;
+  font-size: 2vh;
+}
+
+.history-res {
+  color: white;
+  font-size: 3vh;
+  font-weight: 500;
+}
+
+/* Landscape / Tablet / Desktop Layout */
+@media (min-width: 768px) {
+  .app-wrapper {
+    flex-direction: row;
+  }
+
+  .history-panel {
+    width: 30vw;
+    height: 100vh;
+  }
+
+  .calculator-container {
+    flex: 1;
+    padding: 4vh 4vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .display-area {
+    width: 100%;
+    max-width: 113vh;
+    /* Matches keypad aspect-ratio width */
+    margin: 0 auto 3vh auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .expression {
+    font-size: 3.5vh;
+    min-height: 4.2vh;
+    margin-bottom: 0.8vh;
+    padding: 0 1vh;
+  }
+
+  .result {
+    font-size: 9.5vh;
+    padding: 0 1vh;
+  }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 1.2vh;
+    /* Thinner gaps for native look */
+    width: 100%;
+    max-width: 113vh;
+    /* Strict aspect ratio constraint (width = height * 2 + gaps) */
+    height: 56vh;
+    /* Lock keypad height to 56% of viewport height */
+    margin: 0 auto;
+  }
+
+  .btn {
+    aspect-ratio: 1;
+    /* Perfect circle */
+    border-radius: 50%;
+    font-size: 2.8vh;
+    /* Large clear labels */
+    font-weight: 400;
+    height: 100%;
+    width: 100%;
+    /* Stretch to fill grid cell */
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+  }
+
+  .btn-zero {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    border-radius: 100px;
+    height: 100%;
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    padding-left: 15%;
+    justify-content: flex-start;
+    margin: 0;
+  }
+
+  .mode-toggle {
+    display: none;
+  }
+}
+
+/* Portrait Mobile Layout */
+@media (max-width: 767px) {
+  .app-wrapper {
+    flex-direction: column;
+    position: relative;
+  }
+
+  .history-panel {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    background-color: rgba(28, 28, 30, 0.98);
+    backdrop-filter: blur(10px);
+    border-right: none;
+  }
+
+  .history-panel.mobile-active {
+    display: flex;
+  }
+
+  .history-header {
+    padding: 2vh 5vw 2vh 5vw;
+  }
+
+  .history-list {
+    padding: 2vh 5vw;
+  }
+
+  .calculator-container {
+    padding: 2vh 3vw env(safe-area-inset-bottom, 2vh) 3vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .display-area {
+    margin-bottom: 2vh;
+    width: 100%;
+  }
+
+  .expression {
+    font-size: 3.2vh;
+    min-height: 4vh;
+    padding: 0 2vh;
+  }
+
+  .result {
+    font-size: 10vh;
+    padding: 0 2vh;
+  }
+
+  .keypad {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .scientific-pad {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5vw;
+  }
+
+  .basic-pad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3.5vw;
+  }
+
+  .scientific-pad+.basic-pad {
+    margin-top: 1.5vw;
+  }
+
+  .btn {
+    aspect-ratio: 1 / 1;
+    border-radius: 100px;
+    /* Use 100px to maintain perfect pill shape when squeezed */
+    font-size: 3.2vh;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  /* Smooth squeeze into horizontal pills when scientific mode opens! */
+  .mobile-scientific-active .basic-pad .btn:not(.btn-zero) {
+    aspect-ratio: 1.75 / 1;
+    font-size: 2.6vh;
+  }
+
+  .scientific-pad .btn {
+    font-size: 1.8vh;
+    aspect-ratio: 1 / 1;
+  }
+
+  .btn-zero {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    border-radius: 100px;
+    padding-left: 15%;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+}
