@@ -15,7 +15,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  height: 100dvh;
   width: 100vw;
 }
 
@@ -107,7 +107,7 @@ body {
 .app-wrapper {
   display: flex;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
 }
 
 .history-panel {
@@ -180,7 +180,7 @@ body {
 
   .history-panel {
     width: 30vw;
-    height: 100vh;
+    height: 100dvh;
   }
 
   .calculator-container {
@@ -275,7 +275,7 @@ body {
     top: 0;
     left: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     z-index: 100;
     background-color: rgba(28, 28, 30, 0.98);
     backdrop-filter: blur(10px);
